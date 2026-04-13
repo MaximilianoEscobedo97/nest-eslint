@@ -57,6 +57,37 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## Validación de pre-commits con Husky
+
+Este proyecto usa `husky` para ejecutar validaciones antes de cada commit:
+
+- Hook: `.husky/pre-commit`
+- Flujo: `lint-staged` (Prettier + ESLint en archivos staged) y luego tests unitarios
+
+### Ejemplo 1: commit bloqueado por reglas de ESLint
+
+1. Crea o modifica un archivo `.ts` con una violación (por ejemplo, nombre de función en `PascalCase` en lugar de `camelCase`).
+2. Haz `git add <archivo>`.
+3. Ejecuta `git commit -m "feat: prueba lint"`.
+
+Resultado esperado: el hook `pre-commit` falla y el commit se cancela.
+
+### Ejemplo 2: commit exitoso
+
+1. Corrige las violaciones de ESLint en el archivo staged.
+2. Vuelve a ejecutar `git add <archivo>`.
+3. Ejecuta `git commit -m "feat: cumple estandares"`.
+
+Resultado esperado: `lint-staged` y tests pasan, y el commit se crea.
+
+### Verificación manual sin commit
+
+Puedes validar localmente sin crear commit:
+
+```bash
+npm run precommit:check
+```
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
