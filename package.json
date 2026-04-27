@@ -77,7 +77,7 @@
   "lint-staged": {
     "*.ts": [
       "prettier --write",
-      "eslint --fix"
+      "eslint --no-ignore --fix"
     ]
   }
 }

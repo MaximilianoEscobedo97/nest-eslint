@@ -6,7 +6,12 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['eslint.config.mjs'],
+    ignores: [
+      'eslint.config.mjs',
+      // archivos de demo: ignorados en lint global, pero atrapados por lint-staged con --no-ignore
+      'src/demo-precommit/**/*.bad.ts',
+      'src/demo-precommit/**/*.bad.spec.ts',
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

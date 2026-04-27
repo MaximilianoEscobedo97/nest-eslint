@@ -63,6 +63,7 @@ Este proyecto usa `husky` para ejecutar validaciones antes de cada commit:
 
 - Hook: `.husky/pre-commit`
 - Flujo: `lint-staged` (Prettier + ESLint en archivos staged) y luego tests unitarios
+- Guía de demostración ejecutiva: [docs/pre-commit-demo.md](docs/pre-commit-demo.md)
 
 ### Ejemplo 1: commit bloqueado por reglas de ESLint
 
@@ -87,6 +88,28 @@ Puedes validar localmente sin crear commit:
 ```bash
 npm run precommit:check
 ```
+
+## Docker
+
+### Construir imagen
+
+```bash
+docker build -t demo-estandar:latest .
+```
+
+### Ejecutar contenedor
+
+```bash
+docker run --rm -p 3000:3000 --name demo-estandar demo-estandar:latest
+```
+
+### Usar Docker Compose
+
+```bash
+docker compose up --build
+```
+
+La API quedará disponible en `http://localhost:3000`.
 
 ## Deployment
 
